@@ -1,0 +1,25 @@
+services:
+  db:
+    image: mysql:5.6
+    container_name: testlink-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: testlink
+      MYSQL_USER: testlink
+      MYSQL_PASSWORD: testlink123
+    volumes:
+      - db_data:/var/lib/mysql
+
+  testlink:
+    build: .      
+    image: testlink-custom     # 👈 USAR esta imagen
+    container_name: testlink-app
+    depends_on:
+      - db
+    restart: always
+    ports:
+      - "8080:80"
+
+volumes:
+  db_data:
